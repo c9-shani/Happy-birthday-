@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>🎂 Happy Birthday Ayesha 🎂</title>
+<style>
+  * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+  }
+
+  body {
+    height: 100vh;
+    overflow: hidden;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-family: 'Poppins', sans-serif;
+    background: linear-gradient(135deg, #0b001a, #1a0033, #330066);
+    color: white;
+  }
+
+  /* Smooth stars background */
+  .stars {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    top: 0;
+    left: 0;
+    overflow: hidden;
+  }
+
+  .star {
+    position: absolute;
+    width: 2px;
+    height: 2px;
+    background: #ffd700;
+    border-radius: 50%;
+    animation: twinkle 3s infinite ease-in-out;
+  }
+
+  @keyframes twinkle {
+    0%, 100% { opacity: 0.3; transform: scale(1); }
+    50% { opacity: 1; transform: scale(1.3); }
+  }
+
+  /* Floating balloons */
+  .balloon {
+    position: absolute;
+    bottom: -120px;
+    width: 80px;
+    height: 100px;
+    background: radial-gradient(circle at 30% 30%, #ff66cc, #cc0099);
+    border-radius: 50%;
+    animation: float 10s infinite ease-in;
+    opacity: 0.8;
+  }
+
+  .balloon:nth-child(2) { left: 20%; background: radial-gradient(circle at 30% 30%, #00ccff, #0066ff); animation-delay: 2s; }
+  .balloon:nth-child(3) { left: 65%; background: radial-gradient(circle at 30% 30%, #ffcc00, #ff6600); animation-delay: 4s; }
+
+  @keyframes float {
+    0% { transform: translateY(0) rotate(0deg); opacity: 1; }
+    100% { transform: translateY(-110vh) rotate(360deg); opacity: 0; }
+  }
+
+  /* Smooth luxury box */
+  .box {
+    position: relative;
+    z-index: 10;
+    text-align: center;
+    padding: 40px 70px;
+    border-radius: 20px;
+    background: rgba(255, 255, 255, 0.05);
+    border: 2px solid rgba(255, 255, 255, 0.2);
+    box-shadow: inset 0 0 15px rgba(255, 255, 255, 0.1);
+    backdrop-filter: blur(10px);
+  }
+
+  /* 3D smooth text effect */
+  h1 {
+    font-size: 60px;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    color: #ffffff;
+    text-shadow:
+      1px 1px 0 #b300ff,
+      2px 2px 0 #9900cc,
+      3px 3px 0 #8000ff,
+      4px 4px 0 #6600cc,
+      5px 5px 0 #4d0099;
+    transform: perspective(500px) rotateX(10deg);
+    animation: floatText 3s ease-in-out infinite alternate;
+  }
+
+  @keyframes floatText {
+    from { transform: perspective(500px) rotateX(10deg) translateY(0); }
+    to { transform: perspective(500px) rotateX(10deg) translateY(-10px); }
+  }
+
+  p {
+    margin-top: 15px;
+    font-size: 22px;
+    color: #fff;
+    opacity: 0.9;
+  }
+
+  /* Developer credit */
+  .credit {
+    position: absolute;
+    bottom: 15px;
+    right: 20px;
+    font-size: 16px;
+    color: #fff;
+    opacity: 0.7;
+    font-style: italic;
+    letter-spacing: 1px;
+    text-shadow: 1px 1px 3px #6600cc;
+    animation: fadeIn 2s ease-in-out;
+  }
+
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 0.7; transform: translateY(0); }
+  }
+</style>
+</head>
+<body>
+
+  <div class="stars" id="stars"></div>
+
+  <!-- Balloons -->
+  <div class="balloon"></div>
+  <div class="balloon"></div>
+  <div class="balloon"></div>
+
+  <!-- Message Box -->
+  <div class="box">
+    <h1>🎉 Happy Birthday Ayesha 🎉</h1>
+    <p>Wishing you endless happiness & luxury moments ✨</p>
+    <p>From <b>Shani Bhai 💖</b></p>
+  </div>
+
+  <!-- Developer Credit -->
+  <div class="credit">💻 Created by <b>Developer Zeeshan</b></div>
+
+<script>
+  // Create smooth golden stars
+  const stars = document.getElementById('stars');
+  for (let i = 0; i < 80; i++) {
+    const star = document.createElement('div');
+    star.classList.add('star');
+    star.style.top = Math.random() * 100 + '%';
+    star.style.left = Math.random() * 100 + '%';
+    star.style.animationDelay = (Math.random() * 3) + 's';
+    stars.appendChild(star);
+  }
+</script>
+
+</body>
+</html>
